@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>🎁 Telegram Gift Hunter - Automatic Gift Code Detection</title>
+    <meta name="title" content="Telegram Gift Hunter - Automatic Gift Code Detection">
+    <meta name="description" content="Automated bot that detects, tracks, and organizes Telegram gift codes from channels. Never miss a gift again with real-time monitoring and beautiful dashboard.">
+    <meta name="keywords" content="telegram, gift codes, bot, automation, giveaway, prizes, monitoring">
+    <meta name="author" content="Telegram Gift Hunter">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://telegram-gift-hunter.vercel.app/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://telegram-gift-hunter.vercel.app/">
+    <meta property="og:title" content="🎁 Telegram Gift Hunter - Never Miss a Gift Code">
+    <meta property="og:description" content="Automated bot that monitors Telegram channels and detects gift codes in real-time. Track claimed/unclaimed gifts with a beautiful dashboard.">
+    <meta property="og:image" content="https://telegram-gift-hunter.vercel.app/api/og-image?stats=true">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Telegram Gift Hunter">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://telegram-gift-hunter.vercel.app/">
+    <meta name="twitter:title" content="🎁 Telegram Gift Hunter - Never Miss a Gift Code">
+    <meta name="twitter:description" content="Automated bot that monitors Telegram channels and detects gift codes in real-time. Track claimed/unclaimed gifts with a beautiful dashboard.">
+    <meta name="twitter:image" content="https://telegram-gift-hunter.vercel.app/api/og-image?stats=true">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+    
+    <!-- Vercel Analytics & Speed Insights -->
+    <script>
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .header h1 { color: #667eea; font-size: 2.5em; margin-bottom: 10px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card .number {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .stat-card .label { color: #666; font-size: 1.1em; }
+        .content-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filters button, .filters select, .filters input {
+            padding: 12px 24px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        .filters button:hover, .filters button.active {
+            background: #667eea;
+            color: white;
+        }
+        .gift-list { display: grid; gap: 15px; }
+        .gift-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 20px;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        .gift-item:hover { transform: scale(1.02); }
+        .gift-icon {
+            font-size: 3em;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gift-details { flex: 1; }
+        .gift-code {
+            font-family: monospace;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 0.9em;
+            word-break: break-all;
+        }
+        .gift-meta {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            color: #555;
+            font-size: 0.9em;
+        }
+        .gift-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+        .btn-claim {
+            background: #10b981;
+            color: white;
+        }
+        .btn-claim:hover { background: #059669; }
+        .btn-unclaim {
+            background: #f59e0b;
+            color: white;
+        }
+        .btn-unclaim:hover { background: #d97706; }
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .status-claimed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-unclaimed {
+            background: #fed7aa;
+            color: #92400e;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 1em;
+            color: #6b7280;
+            transition: all 0.3s;
+        }
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎁 Telegram Gift Hunter</h1>
+            <p>Automatic Gift Code Detection & Collection System</p>
+        </div>
+
+        <div class="stats-grid" id="stats">
+            <div class="stat-card">
+                <div class="number" id="total-gifts">0</div>
+                <div class="label">Total Gifts Found</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="unclaimed-gifts">0</div>
+                <div class="label">Unclaimed Gifts</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="claimed-gifts">0</div>
+                <div class="label">Claimed Gifts</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="active-channels">0</div>
+                <div class="label">Active Channels</div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('gifts')">🎁 Gifts</button>
+                <button class="tab" onclick="switchTab('channels')">📺 Channels</button>
+            </div>
+
+            <div id="gifts-tab">
+                <div class="filters">
+                    <button class="active" onclick="filterGifts('all')">All</button>
+                    <button onclick="filterGifts('unclaimed')">Unclaimed</button>
+                    <button onclick="filterGifts('claimed')">Claimed</button>
+                    <input type="text" class="search-box" placeholder="Search gifts..." onkeyup="searchGifts(this.value)">
+                </div>
+                <div id="gifts-list" class="gift-list">
+                    <div class="loading">Loading gifts...</div>
+                </div>
+            </div>
+
+            <div id="channels-tab" style="display: none;">
+                <div id="channels-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFilter = 'all';
+        let currentTab = 'gifts';
+
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                
+                document.getElementById('total-gifts').textContent = data.total_gifts;
+                document.getElementById('unclaimed-gifts').textContent = data.unclaimed;
+                document.getElementById('claimed-gifts').textContent = data.claimed;
+                document.getElementById('active-channels').textContent = data.active_channels;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadGifts(status = 'all') {
+            const listEl = document.getElementById('gifts-list');
+            listEl.innerHTML = '<div class="loading">Loading gifts...</div>';
+            
+            try {
+                const response = await fetch(`/api/gifts?status=${status}`);
+                const data = await response.json();
+                
+                if (data.gifts.length === 0) {
+                    listEl.innerHTML = '<p style="text-align:center;padding:40px;">No gifts found yet. Add the bot to channels with giveaways!</p>';
+                    return;
+                }
+                
+                listEl.innerHTML = data.gifts.map(gift => `
+                    <div class="gift-item">
+                        <div class="gift-icon">${gift.claimed ? '✅' : '🎁'}</div>
+                        <div class="gift-details">
+                            <div><strong>${gift.gift_type}</strong> 
+                                <span class="status-badge status-${gift.claimed ? 'claimed' : 'unclaimed'}">
+                                    ${gift.claimed ? 'Claimed' : 'Unclaimed'}
+                                </span>
+                            </div>
+                            <div class="gift-code">${gift.gift_code}</div>
+                            <div class="gift-meta">
+                                <span>📺 ${gift.source_chat || 'Unknown'}</span>
+                                <span>🕐 ${new Date(gift.discovered_at).toLocaleString()}</span>
+                            </div>
+                        </div>
+                        <div class="gift-actions">
+                            ${!gift.claimed ? 
+                                `<button class="btn btn-claim" onclick="markClaimed(${gift.id})">Mark as Claimed</button>` :
+                                `<button class="btn btn-unclaim" onclick="markUnclaimed(${gift.id})">Mark as Unclaimed</button>`
+                            }
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading gifts:', error);
+                listEl.innerHTML = '<p style="color:red;text-align:center;">Error loading gifts</p>';
+            }
+        }
+
+        async function loadChannels() {
+            const listEl = document.getElementById('channels-list');
+            listEl.innerHTML = '<div class="loading">Loading channels...</div>';
+            
+            try {
+                const response = await fetch('/api/channels');
+                const data = await response.json();
+                
+                if (data.channels.length === 0) {
+                    listEl.innerHTML = '<p style="text-align:center;padding:40px;">No channels being monitored. Use /monitor in a channel!</p>';
+                    return;
+                }
+                
+                listEl.innerHTML = data.channels.map(channel => `
+                    <div class="gift-item">
+                        <div class="gift-icon">📺</div>
+                        <div class="gift-details">
+                            <div><strong>${channel.chat_name}</strong>
+                                <span class="status-badge status-${channel.active ? 'unclaimed' : 'claimed'}">
+                                    ${channel.active ? 'Active' : 'Inactive'}
+                                </span>
+                            </div>
+                            <div class="gift-meta">
+                                <span>ID: ${channel.chat_id}</span>
+                                ${channel.username ? `<span>@${channel.username}</span>` : ''}
+                                <span>🎁 ${channel.gifts_found} gifts found</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading channels:', error);
+                listEl.innerHTML = '<p style="color:red;text-align:center;">Error loading channels</p>';
+            }
+        }
+
+        async function markClaimed(giftId) {
+            try {
+                await fetch(`/api/gift/${giftId}/claim`, { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+                loadGifts(currentFilter);
+                loadStats();
+            } catch (error) {
+                console.error('Error marking claimed:', error);
+            }
+        }
+
+        async function markUnclaimed(giftId) {
+            try {
+                await fetch(`/api/gift/${giftId}/unclaim`, { method: 'POST' });
+                loadGifts(currentFilter);
+                loadStats();
+            } catch (error) {
+                console.error('Error marking unclaimed:', error);
+            }
+        }
+
+        function filterGifts(status) {
+            currentFilter = status;
+            document.querySelectorAll('.filters button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            loadGifts(status);
+        }
+
+        async function searchGifts(query) {
+            if (!query) {
+                loadGifts(currentFilter);
+                return;
+            }
+            
+            const listEl = document.getElementById('gifts-list');
+            try {
+                const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                
+                if (data.gifts.length === 0) {
+                    listEl.innerHTML = '<p style="text-align:center;padding:40px;">No results found</p>';
+                    return;
+                }
+                
+                listEl.innerHTML = data.gifts.map(gift => `
+                    <div class="gift-item">
+                        <div class="gift-icon">${gift.claimed ? '✅' : '🎁'}</div>
+                        <div class="gift-details">
+                            <div><strong>${gift.gift_type}</strong>
+                                <span class="status-badge status-${gift.claimed ? 'claimed' : 'unclaimed'}">
+                                    ${gift.claimed ? 'Claimed' : 'Unclaimed'}
+                                </span>
+                            </div>
+                            <div class="gift-code">${gift.gift_code}</div>
+                            <div class="gift-meta">
+                                <span>📺 ${gift.source_chat || 'Unknown'}</span>
+                                <span>🕐 ${new Date(gift.discovered_at).toLocaleString()}</span>
+                            </div>
+                        </div>
+                        <div class="gift-actions">
+                            ${!gift.claimed ?
+                                `<button class="btn btn-claim" onclick="markClaimed(${gift.id})">Mark as Claimed</button>` :
+                                `<button class="btn btn-unclaim" onclick="markUnclaimed(${gift.id})">Mark as Unclaimed</button>`
+                            }
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error searching:', error);
+            }
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (tab === 'gifts') {
+                document.getElementById('gifts-tab').style.display = 'block';
+                document.getElementById('channels-tab').style.display = 'none';
+                loadGifts(currentFilter);
+            } else {
+                document.getElementById('gifts-tab').style.display = 'none';
+                document.getElementById('channels-tab').style.display = 'block';
+                loadChannels();
+            }
+        }
+
+        loadStats();
+        loadGifts('all');
+        setInterval(loadStats, 30000);
+        setInterval(() => { if (currentTab === 'gifts') loadGifts(currentFilter); }, 60000);
+    </script>
+</body>
+</html>

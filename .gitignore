@@ -1,0 +1,73 @@
+# Environment variables (NEVER commit these!)
+.env
+*.env
+!.env.example
+!.env.vercel.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+gifts.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+web_app.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.pid
+web_app.pid
+
+# Vercel
+.vercel
+
+# Telegram sessions
+sessions/
+*.session
+*.session-journal
+
+# Generated images
+static/og-image.png

@@ -1,0 +1,35 @@
+{
+  "accounts": [
+    {
+      "name": "Main Account",
+      "phone": "+1234567890",
+      "api_id": "YOUR_API_ID",
+      "api_hash": "YOUR_API_HASH",
+      "session_file": "sessions/main.session",
+      "active": true
+    },
+    {
+      "name": "Alt Account 1",
+      "phone": "+1234567891",
+      "api_id": "YOUR_API_ID",
+      "api_hash": "YOUR_API_HASH",
+      "session_file": "sessions/alt1.session",
+      "active": false
+    },
+    {
+      "name": "Alt Account 2",
+      "phone": "+1234567892",
+      "api_id": "YOUR_API_ID",
+      "api_hash": "YOUR_API_HASH",
+      "session_file": "sessions/alt2.session",
+      "active": false
+    }
+  ],
+  "instructions": [
+    "Get API credentials from https://my.telegram.org",
+    "Create multiple Telegram accounts for better claim success rate",
+    "Set active: true for accounts you want to use",
+    "Session files will be created automatically on first run",
+    "IMPORTANT: Keep this file secure and never commit to git!"
+  ]
+}

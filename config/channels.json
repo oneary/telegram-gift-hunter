@@ -1,0 +1,24 @@
+{
+  "discovered": [],
+  "joined": [
+    "@telegram_premium_giveaway",
+    "@free_premium_gifts",
+    "@gift_codes_telegram",
+    "@premium_giveaway_bot",
+    "@telegram_gifts_free",
+    "@premium_hunt",
+    "@giveaway_telegram",
+    "@free_telegram_premium",
+    "@premium_codes_tg",
+    "@telegram_premium_free"
+  ],
+  "failed": [],
+  "last_discovery": null,
+  "notes": [
+    "This file is automatically managed by the channel discovery system",
+    "discovered: Channels found by auto-discovery",
+    "joined: Channels successfully joined and monitored",
+    "failed: Channels that failed to join (private, invalid, etc.)",
+    "You can manually add channels to the 'joined' list"
+  ]
+}

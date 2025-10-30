@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/og-image.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "web/dashboard.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/og-image(\\.png)?",
+      "dest": "api/og-image.py"
+    },
+    {
+      "src": "/api/cron/(.*)",
+      "dest": "api/cron/$1.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "web/dashboard.py"
+    }
+  ],
+  "env": {
+    "PYTHON_VERSION": "3.12"
+  },
+  "functions": {
+    "api/**/*.py": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "web/**/*.py": {
+      "memory": 512,
+      "maxDuration": 30
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/cleanup",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/stats",
+      "schedule": "0 */6 * * *"
+    }
+  ]
+}
